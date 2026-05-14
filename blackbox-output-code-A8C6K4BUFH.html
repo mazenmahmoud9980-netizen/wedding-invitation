@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Islam & Aya</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Roboto', sans-serif;
+    color: #f7c9d4;
+    overflow: hidden;
+  }
+
+  /* فيديو الخلفية */
+  #bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    filter: brightness(0.5);
+  }
+
+  .content {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    margin: 0 20px;
+  }
+
+  .names {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    font-size: 3rem;
+    color: #fff;
+  }
+
+  .names span {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .location {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #f7c9d4;
+  }
+
+  .location a {
+    color: #f7c9d4;
+    text-decoration: underline;
+  }
+
+  .date {
+    margin-top: 30px;
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  .countdown {
+    margin-top: 30px;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+  }
+
+  .countdown div {
+    border: 2px solid #f7c9d4;
+    padding: 15px 25px;
+    font-size: 2rem;
+    font-weight: bold;
+    min-width: 85px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .countdown div span {
+    font-size: 1.2rem;
+    font-weight: normal;
+    margin-top: 5px;
+  }
+
+  .invitation {
+    margin-top: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #f594af;
+    width: 90%;
+    max-width: 600px;
+  }
+
+  /* تأثير قلوب صغيرة متحركة */
+  .heart {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #f594af;
+    transform: rotate(-45deg);
+    animation-name: floatUp;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #f594af;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -7.5px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 7.5px;
+    top: 0;
+  }
+
+  @keyframes floatUp {
+    0% {
+      opacity: 1;
+      transform: translateY(0) rotate(-45deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-200px) rotate(-45deg);
+    }
+  }
+</style>
+</head>
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="https://cdn.pixabay.com/vimeo/689962027/forest-77040.mp4?width=1280&hash=0823dde12c699769ec0ea8550fd33178a6156629" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="content">
+    <div class="names">
+      <span>Islam</span>
+      <span style="font-size: 2.5rem;">&amp;</span>
+      <span>Aya</span>
+    </div>
+
+    <div class="location">
+      Sky Plaza - Dar Al Eshara<br />
+      <a href="https://maps.app.goo.gl/sTA9Qkn3KLsrusBr8?g_st=iw" target="_blank">https://maps.app.goo.gl/sTA9Qkn3KLsrusBr8?g_st=iw</a>
+    </div>
+
+    <div class="date">
+      Saturday<br />
+      4 / 7 / 2026
+    </div>
+
+    <div class="countdown">
+      <div><div id="days">0</div><span>Days</span></div>
+      <div><div id="hours">0</div><span>Hours</span></div>
+      <div><div id="minutes">0</div><span>Minutes</span></div>
+      <div><div id="seconds">0</div><span>Seconds</span></div>
+    </div>
+
+    <div class="invitation">
+      "WE ARE SO GLAD TO INVITE YOU TO CELEBRATE OUR WIDDING AND SHARE THIS SPECIAL DAY WITH US"
+    </div>
+  </div>
+
+<script>
+  // إنشاء قلوب صغيرة عشوائية
+  const body = document.body;
+
+  function createHeart(){
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (4 + Math.random()*3) + 's';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    heart.style.bottom = '0px';
+
+    body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  setInterval(createHeart, 300);
+
+  // العداد التنازلي
+  const countdownDate = new Date("July 4, 2026 00:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = countdownDate - now;
+
+    if(distance < 0){
+      document.getElementById("days").textContent = 0;
+      document.getElementById("hours").textContent = 0;
+      document.getElementById("minutes").textContent = 0;
+      document.getElementById("seconds").textContent = 0;
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+</body>
+</html>
